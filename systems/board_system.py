@@ -136,9 +136,9 @@ class Board:
         for row in range(rows):
             row_cells = []
             for col in range(cols):
-                # 准备阶段：左半部分是玩家区域，右半部分是敌人区域
-                # 战斗阶段：左半是玩家，右半是敌人
-                is_player_side = col < cols // 2
+                # 准备阶段：上半部分是敌人区域，下半部分是玩家区域（上下布局）
+                # 战斗阶段：上半是敌人，下半是玩家
+                is_player_side = row >= rows // 2  # 下半部分是玩家侧
                 cell = Cell(row, col, is_player_side, is_battle)
                 row_cells.append(cell)
             self.cells.append(row_cells)
@@ -398,20 +398,20 @@ class BattleBoard(Board):
         """
         self.clear_board()
         
-        # 将玩家单位放置到战斗棋盘左侧
+        # 将玩家单位放置到战斗棋盘下侧（上下布局）
         player_units = prepare_board.get_player_units()
         for i, unit in enumerate(player_units):
-            # 计算位置：左侧4x8区域
-            row = i % BATTLE_BOARD_ROWS
-            col = i // BATTLE_BOARD_ROWS
-            if col < BATTLE_BOARD_COLS // 2:
+            # 计算位置：下侧6行 x 10列区域
+            col = i % BATTLE_BOARD_COLS
+            row = BATTLE_BOARD_ROWS // 2 + (i // BATTLE_BOARD_COLS)
+            if row < BATTLE_BOARD_ROWS:
                 self.place_unit_at(row, col, unit)
         
-        # 将敌人单位放置到战斗棋盘右侧
+        # 将敌人单位放置到战斗棋盘上侧
         for i, unit in enumerate(enemy_units):
-            row = i % BATTLE_BOARD_ROWS
-            col = BATTLE_BOARD_COLS // 2 + (i // BATTLE_BOARD_ROWS)
-            if col < BATTLE_BOARD_COLS:
+            col = i % BATTLE_BOARD_COLS
+            row = i // BATTLE_BOARD_COLS
+            if row < BATTLE_BOARD_ROWS // 2:
                 self.place_unit_at(row, col, unit)
     
     def get_closest_enemy(self, unit):

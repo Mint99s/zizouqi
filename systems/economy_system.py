@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config.settings import (
     INITIAL_GOLD, INTEREST_RATE, MAX_INTEREST,
-    INTEREST_THRESHOLD, WINNING_STREAK_BONUS, LOSING_STREAK_PENALTY
+    INTEREST_THRESHOLD, WINNING_STREAK_BONUS, LOSING_STREAK_PENALTY,
+    BASE_INCOME_1_2, BASE_INCOME_3_4, BASE_INCOME_5_PLUS
 )
 
 
@@ -186,14 +187,13 @@ class Economy:
         Returns:
             int: 基础收入金额
         """
-        # 简化版：每回合基础收入为5，前期可能更少
-        # 实际游戏中通常是：1-2回合1金币，3-4回合2金币，5回合及以上5金币
+        # 使用配置文件中的回合收入设置
         if round_number <= 2:
-            return 1
+            return BASE_INCOME_1_2
         elif round_number <= 4:
-            return 2
+            return BASE_INCOME_3_4
         else:
-            return 5
+            return BASE_INCOME_5_PLUS
     
     def calculate_turn_income(self, round_number):
         """

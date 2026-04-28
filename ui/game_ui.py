@@ -203,15 +203,16 @@ class GameUI:
                     pygame.draw.rect(self.screen, color, (x, y, CELL_SIZE, CELL_SIZE))
                     pygame.draw.rect(self.screen, BORDER_COLOR, (x, y, CELL_SIZE, CELL_SIZE), 2)
                 
-                # 绘制玩家侧/敌人侧标识
-                if col < BOARD_COLS // 2:
+                # 绘制玩家侧/敌人侧标识（上下布局）
+                # 下半部分是玩家侧，上半部分是敌人侧
+                if row >= BOARD_ROWS // 2:
                     # 玩家侧：蓝色边框
                     pygame.draw.rect(self.screen, (50, 100, 200, 100), 
-                                   (x, y, CELL_SIZE, CELL_SIZE), 1)
+                                   (x, y, CELL_SIZE, CELL_SIZE), 2)
                 else:
                     # 敌人侧：红色边框
                     pygame.draw.rect(self.screen, (200, 50, 50, 100), 
-                                   (x, y, CELL_SIZE, CELL_SIZE), 1)
+                                   (x, y, CELL_SIZE, CELL_SIZE), 2)
                 
                 # 绘制单位
                 if cell.unit:
@@ -242,13 +243,14 @@ class GameUI:
                 pygame.draw.rect(self.screen, color, (x, y, BATTLE_CELL_SIZE, BATTLE_CELL_SIZE))
                 pygame.draw.rect(self.screen, BORDER_COLOR, (x, y, BATTLE_CELL_SIZE, BATTLE_CELL_SIZE), 1)
                 
-                # 玩家侧/敌人侧标识
-                if col < BATTLE_BOARD_COLS // 2:
+                # 玩家侧/敌人侧标识（上下布局）
+                # 下半部分是玩家侧，上半部分是敌人侧
+                if row >= BATTLE_BOARD_ROWS // 2:
                     pygame.draw.rect(self.screen, (50, 100, 200, 50), 
-                                   (x, y, BATTLE_CELL_SIZE, BATTLE_CELL_SIZE), 1)
+                                   (x, y, BATTLE_CELL_SIZE, BATTLE_CELL_SIZE), 2)
                 else:
                     pygame.draw.rect(self.screen, (200, 50, 50, 50), 
-                                   (x, y, BATTLE_CELL_SIZE, BATTLE_CELL_SIZE), 1)
+                                   (x, y, BATTLE_CELL_SIZE, BATTLE_CELL_SIZE), 2)
                 
                 # 绘制单位
                 if cell.unit:
