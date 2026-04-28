@@ -118,8 +118,9 @@ class WaveManager:
         self.current_wave = self.get_wave_info(wave_number)
         self.wave_kills = 0
         
-        # 更新难度系数（每5波增加）
-        self.difficulty_modifier = 1.0 + (wave_number - 1) * 0.1
+        # 更新难度系数（每波显著增加，增加挑战性）
+        # 从每波+10%改为每波+20%，让敌人越来越强
+        self.difficulty_modifier = 1.0 + (wave_number - 1) * 0.2
         
         # 生成敌人单位
         self.enemy_units = self._generate_enemy_units(self.current_wave)

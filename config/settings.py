@@ -52,7 +52,7 @@ ENEMY_COLORS = {
     'dragon': (255, 100, 0),
 }
 
-# 单位基础属性
+# 单位基础属性 - 平衡性调整
 UNIT_STATS = {
     'warrior': {
         'name': '战士',
@@ -63,193 +63,213 @@ UNIT_STATS = {
         'speed': 5,
         'range': 1,
         'skill': '冲锋',
-        'skill_damage': 40,
-        'skill_cooldown': 5,
+        'skill_damage': 30,  # 从40降低
+        'skill_cooldown': 7,  # 从5增加
         'description': '近战单位，攻击力强'
     },
     'archer': {
         'name': '弓箭手',
         'cost': 3,
         'hp': 60,
-        'attack': 30,
+        'attack': 25,  # 从30降低
         'defense': 5,
         'speed': 4,
         'range': 4,
         'skill': '多重射击',
-        'skill_damage': 50,
-        'skill_cooldown': 6,
+        'skill_damage': 35,  # 从50降低
+        'skill_cooldown': 8,  # 从6增加
         'description': '远程单位，射程远'
     },
     'mage': {
         'name': '法师',
         'cost': 4,
         'hp': 50,
-        'attack': 35,
+        'attack': 30,  # 从35降低
         'defense': 3,
         'speed': 3,
         'range': 3,
         'skill': '火球术',
-        'skill_damage': 70,
-        'skill_cooldown': 7,
+        'skill_damage': 50,  # 从70降低
+        'skill_cooldown': 9,  # 从7增加
         'description': '魔法单位，伤害高'
     },
     'tank': {
         'name': '坦克',
         'cost': 4,
-        'hp': 150,
-        'attack': 15,
-        'defense': 25,
+        'hp': 120,  # 从150降低
+        'attack': 12,  # 从15降低
+        'defense': 20,  # 从25降低
         'speed': 2,
         'range': 1,
         'skill': '嘲讽',
         'skill_damage': 0,
-        'skill_cooldown': 8,
+        'skill_cooldown': 10,  # 从8增加
         'description': '防御单位，生命值高'
     },
     'assassin': {
         'name': '刺客',
         'cost': 5,
-        'hp': 70,
-        'attack': 45,
+        'hp': 60,  # 从70降低
+        'attack': 35,  # 从45降低
         'defense': 5,
-        'speed': 8,
+        'speed': 6,  # 从8降低
         'range': 1,
         'skill': '背刺',
-        'skill_damage': 90,
-        'skill_cooldown': 6,
+        'skill_damage': 60,  # 从90降低
+        'skill_cooldown': 8,  # 从6增加
         'description': '敏捷单位，暴击率高'
     },
 }
 
-# 敌人波次配置
+# 敌人波次配置 - 平衡性调整（增加敌人数量，降低奖励）
 ENEMY_WAVES = [
     {
         'wave': 1,
         'enemies': [
-            {'type': 'goblin', 'count': 3},
+            {'type': 'goblin', 'count': 5},  # 从3增加到5
         ],
-        'reward': 10
+        'reward': 5  # 从10降低
     },
     {
         'wave': 2,
         'enemies': [
-            {'type': 'goblin', 'count': 4},
-            {'type': 'orc', 'count': 1},
+            {'type': 'goblin', 'count': 6},  # 从4增加到6
+            {'type': 'orc', 'count': 2},     # 从1增加到2
         ],
-        'reward': 15
+        'reward': 8  # 从15降低
     },
     {
         'wave': 3,
         'enemies': [
-            {'type': 'orc', 'count': 3},
-            {'type': 'goblin', 'count': 2},
+            {'type': 'orc', 'count': 5},     # 从3增加到5
+            {'type': 'goblin', 'count': 4},  # 从2增加到4
         ],
-        'reward': 20
+        'reward': 10  # 从20降低
     },
     {
         'wave': 4,
         'enemies': [
-            {'type': 'skeleton', 'count': 4},
-            {'type': 'orc', 'count': 2},
+            {'type': 'skeleton', 'count': 6},  # 从4增加到6
+            {'type': 'orc', 'count': 3},       # 从2增加到3
         ],
-        'reward': 25
+        'reward': 12  # 从25降低
     },
     {
         'wave': 5,
         'enemies': [
-            {'type': 'skeleton', 'count': 5},
-            {'type': 'demon', 'count': 1},
+            {'type': 'skeleton', 'count': 7},  # 从5增加到7
+            {'type': 'demon', 'count': 2},     # 从1增加到2
         ],
-        'reward': 30
+        'reward': 15  # 从30降低
     },
     {
         'wave': 6,
         'enemies': [
-            {'type': 'demon', 'count': 3},
-            {'type': 'skeleton', 'count': 3},
+            {'type': 'demon', 'count': 5},     # 从3增加到5
+            {'type': 'skeleton', 'count': 5},  # 从3增加到5
         ],
-        'reward': 35
+        'reward': 18  # 从35降低
     },
     {
         'wave': 7,
         'enemies': [
-            {'type': 'demon', 'count': 4},
-            {'type': 'orc', 'count': 2},
+            {'type': 'demon', 'count': 6},     # 从4增加到6
+            {'type': 'orc', 'count': 4},       # 从2增加到4
         ],
-        'reward': 40
+        'reward': 20  # 从40降低
     },
     {
         'wave': 8,
         'enemies': [
-            {'type': 'dragon', 'count': 1},
-            {'type': 'demon', 'count': 2},
+            {'type': 'dragon', 'count': 2},    # 从1增加到2
+            {'type': 'demon', 'count': 4},     # 从2增加到4
         ],
-        'reward': 50
+        'reward': 25  # 从50降低
     },
     {
         'wave': 9,
         'enemies': [
-            {'type': 'dragon', 'count': 2},
-            {'type': 'skeleton', 'count': 4},
+            {'type': 'dragon', 'count': 3},     # 从2增加到3
+            {'type': 'skeleton', 'count': 6},   # 从4增加到6
         ],
-        'reward': 60
+        'reward': 30  # 从60降低
     },
     {
         'wave': 10,
         'enemies': [
-            {'type': 'dragon', 'count': 3},
-            {'type': 'demon', 'count': 3},
+            {'type': 'dragon', 'count': 5},    # 从3增加到5
+            {'type': 'demon', 'count': 5},     # 从3增加到5
         ],
-        'reward': 100
+        'reward': 50  # 从100降低
     },
 ]
 
-# 敌人属性
+# 敌人属性 - 平衡性调整（大幅增强敌人，添加技能）
 ENEMY_STATS = {
     'goblin': {
         'name': '哥布林',
-        'hp': 50,
-        'attack': 15,
-        'defense': 5,
-        'speed': 5,
+        'hp': 80,      # 从50增加
+        'attack': 22,  # 从15增加
+        'defense': 8,  # 从5增加
+        'speed': 6,    # 从5增加
         'range': 1,
-        'reward': 2
+        'reward': 1,   # 从2降低
+        # 添加技能
+        'skill': '群体攻击',
+        'skill_damage': 15,
+        'skill_cooldown': 5,
     },
     'orc': {
         'name': '兽人',
-        'hp': 80,
-        'attack': 20,
-        'defense': 10,
-        'speed': 3,
+        'hp': 130,     # 从80增加
+        'attack': 30,  # 从20增加
+        'defense': 18, # 从10增加
+        'speed': 4,    # 从3增加
         'range': 1,
-        'reward': 3
+        'reward': 2,   # 从3降低
+        # 添加技能
+        'skill': '狂暴打击',
+        'skill_damage': 25,
+        'skill_cooldown': 6,
     },
     'skeleton': {
         'name': '骷髅兵',
-        'hp': 60,
-        'attack': 18,
-        'defense': 3,
-        'speed': 4,
+        'hp': 100,     # 从60增加
+        'attack': 28,  # 从18增加
+        'defense': 6,  # 从3增加
+        'speed': 5,    # 从4增加
         'range': 2,
-        'reward': 3
+        'reward': 2,   # 从3降低
+        # 添加技能
+        'skill': '骨矛',
+        'skill_damage': 20,
+        'skill_cooldown': 5,
     },
     'demon': {
         'name': '恶魔',
-        'hp': 100,
-        'attack': 25,
-        'defense': 12,
-        'speed': 4,
+        'hp': 160,     # 从100增加
+        'attack': 40,  # 从25增加
+        'defense': 20, # 从12增加
+        'speed': 5,    # 从4增加
         'range': 2,
-        'reward': 5
+        'reward': 3,   # 从5降低
+        # 添加技能
+        'skill': '暗影冲击',
+        'skill_damage': 35,
+        'skill_cooldown': 6,
     },
     'dragon': {
         'name': '龙',
-        'hp': 200,
-        'attack': 40,
-        'defense': 20,
-        'speed': 3,
+        'hp': 350,     # 从200增加
+        'attack': 60,  # 从40增加
+        'defense': 30, # 从20增加
+        'speed': 4,    # 从3增加
         'range': 3,
-        'reward': 10
+        'reward': 5,   # 从10降低
+        # 添加技能
+        'skill': '龙息',
+        'skill_damage': 50,
+        'skill_cooldown': 7,
     },
 }
 
@@ -307,11 +327,19 @@ BUTTON_TEXT_COLOR = WHITE
 
 # 技能特效颜色
 SKILL_EFFECT_COLORS = {
+    # 玩家技能
     '冲锋': (255, 100, 100),
     '多重射击': (100, 255, 100),
     '火球术': (255, 150, 50),
     '嘲讽': (150, 150, 255),
     '背刺': (200, 100, 200),
+    # 敌人技能
+    '群体攻击': (150, 200, 100),
+    '狂暴打击': (200, 100, 50),
+    '骨矛': (200, 200, 200),
+    '暗影冲击': (100, 50, 150),
+    '龙息': (255, 100, 0),
+    '普通攻击': (150, 150, 150),
 }
 
 # 战斗配置 - 加快战斗速度

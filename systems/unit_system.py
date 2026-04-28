@@ -132,11 +132,15 @@ class Unit:
             self.reward = stats['reward']
             self.description = f'敌人单位，击杀奖励{self.reward}金币'
             
-            # 敌人技能（简单版）
+            # 敌人技能（使用配置文件中的技能）
+            skill_name = stats.get('skill', '普通攻击')
+            skill_damage = stats.get('skill_damage', 0)
+            skill_cooldown = stats.get('skill_cooldown', 999)
+            
             self.skill = Skill(
-                name='普通攻击',
-                damage=0,
-                cooldown=999
+                name=skill_name,
+                damage=skill_damage,
+                cooldown=skill_cooldown
             )
         else:
             # 默认属性
